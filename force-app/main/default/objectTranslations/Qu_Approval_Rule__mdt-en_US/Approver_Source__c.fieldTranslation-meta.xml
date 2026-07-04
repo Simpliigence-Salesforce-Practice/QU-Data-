@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Approver Source --></label>
+    <name>Approver_Source__c</name>
+    <picklistValues>
+        <masterLabel>Opportunity Team Role</masterLabel>
+        <translation><!-- Opportunity Team Role --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote Owner Manager</masterLabel>
+        <translation><!-- Quote Owner Manager --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>User Role</masterLabel>
+        <translation><!-- User Role --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

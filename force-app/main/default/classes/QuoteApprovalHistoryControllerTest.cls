@@ -831,6 +831,162 @@ private class QuoteApprovalHistoryControllerTest {
     }
 
     @IsTest
+    static void delegatedApproverCanReviewAssignedWorkItem() {
+        Profile standardProfile = [
+            SELECT Id
+            FROM Profile
+            WHERE UserType = 'Standard'
+            AND PermissionsModifyAllData = false
+            LIMIT 1
+        ];
+        String suffix = uniqueSuffix();
+        User delegateApprover = new User(
+            FirstName = 'Delegate',
+            LastName = 'Reviewer',
+            Alias = 'drev',
+            Email = 'delegate.reviewer.' + suffix + '@example.com',
+            Username = 'delegate.reviewer.' + suffix + '@example.com',
+            CommunityNickname = 'delegatereviewer' + suffix,
+            ProfileId = standardProfile.Id,
+            TimeZoneSidKey = 'Asia/Kolkata',
+            LocaleSidKey = 'en_US',
+            EmailEncodingKey = 'UTF-8',
+            LanguageLocaleKey = 'en_US'
+        );
+        insert delegateApprover;
+
+        User assignedApprover = new User(
+            FirstName = 'Assigned',
+            LastName = 'With Delegate',
+            Alias = 'awdel',
+            Email = 'assigned.with.delegate.' + suffix + '@example.com',
+            Username = 'assigned.with.delegate.' + suffix + '@example.com',
+            CommunityNickname = 'assignedwithdelegate' + suffix,
+            ProfileId = standardProfile.Id,
+            TimeZoneSidKey = 'Asia/Kolkata',
+            LocaleSidKey = 'en_US',
+            EmailEncodingKey = 'UTF-8',
+            LanguageLocaleKey = 'en_US',
+            DelegatedApproverId = delegateApprover.Id
+        );
+        insert assignedApprover;
+
+        Quote quote = createQuote();
+        update new Quote(
+            Id = quote.Id,
+            Status = 'In Review',
+            Approval_Status__c = 'Pending Approval',
+            Approval_Assigned_To__c = assignedApprover.Id,
+            Current_Approval_Sequence__c = 10
+        );
+
+        ApprovalWorkItem workItem = (ApprovalWorkItem) JSON.deserialize(
+            '{"Status":"Assigned","AssignedToId":"' + assignedApprover.Id + '","RelatedRecordId":"' + quote.Id + '"}',
+            ApprovalWorkItem.class
+        );
+        workItem.AssignedToId = assignedApprover.Id;
+        workItem.RelatedRecordId = quote.Id;
+
+        QuApprovalRoutingAction.ApprovalStep finalStep = new QuApprovalRoutingAction.ApprovalStep();
+        finalStep.sequence = 10;
+        finalStep.persona = 'Solution Architect';
+        finalStep.approverId = assignedApprover.Id;
+
+        QuApprovalRoutingAction.Response routing = new QuApprovalRoutingAction.Response();
+        routing.stepsJson = JSON.serialize(new List<QuApprovalRoutingAction.ApprovalStep>{ finalStep });
+
+        System.runAs(delegateApprover) {
+            Test.startTest();
+            QuoteApprovalHistoryController.reviewApprovalWorkItemForTest(
+                workItem,
+                'Approved',
+                'Delegate approved',
+                true,
+                routing
+            );
+            Test.stopTest();
+        }
+
+        Quote updatedQuote = [
+            SELECT Status, Approval_Status__c, Approval_Assigned_To__c, Current_Approval_Sequence__c
+            FROM Quote
+            WHERE Id = :quote.Id
+        ];
+        System.assertEquals('Approved', updatedQuote.Status);
+        System.assertEquals('Approved', updatedQuote.Approval_Status__c);
+        System.assertEquals(null, updatedQuote.Approval_Assigned_To__c);
+        System.assertEquals(null, updatedQuote.Current_Approval_Sequence__c);
+    }
+
+    @IsTest
+    static void workItemStatusSyncHandlesStandardApprovalAndRecall() {
+        Quote approvedQuote = createQuote();
+        Quote recalledQuote = createQuote();
+        update new List<Quote>{
+            new Quote(
+                Id = approvedQuote.Id,
+                Status = 'In Review',
+                Approval_Status__c = 'Pending Approval',
+                Approval_Assigned_To__c = UserInfo.getUserId(),
+                Current_Approval_Sequence__c = 10,
+                Current_Approver__c = UserInfo.getUserId()
+            ),
+            new Quote(
+                Id = recalledQuote.Id,
+                Status = 'In Review',
+                Approval_Status__c = 'Pending Approval',
+                Approval_Assigned_To__c = UserInfo.getUserId(),
+                Current_Approval_Sequence__c = 10,
+                Current_Approver__c = UserInfo.getUserId()
+            )
+        };
+
+        ApprovalWorkItem oldApprovedWorkItem = (ApprovalWorkItem) JSON.deserialize(
+            '{"Id":"9jR000000000101","Status":"Assigned","AssignedToId":"' + UserInfo.getUserId() + '","RelatedRecordId":"' + approvedQuote.Id + '"}',
+            ApprovalWorkItem.class
+        );
+        ApprovalWorkItem newApprovedWorkItem = (ApprovalWorkItem) JSON.deserialize(
+            '{"Id":"9jR000000000101","Status":"Approved","AssignedToId":"' + UserInfo.getUserId() + '","RelatedRecordId":"' + approvedQuote.Id + '"}',
+            ApprovalWorkItem.class
+        );
+        ApprovalWorkItem oldRecalledWorkItem = (ApprovalWorkItem) JSON.deserialize(
+            '{"Id":"9jR000000000102","Status":"Assigned","AssignedToId":"' + UserInfo.getUserId() + '","RelatedRecordId":"' + recalledQuote.Id + '"}',
+            ApprovalWorkItem.class
+        );
+        ApprovalWorkItem newRecalledWorkItem = (ApprovalWorkItem) JSON.deserialize(
+            '{"Id":"9jR000000000102","Status":"Recalled","AssignedToId":"' + UserInfo.getUserId() + '","RelatedRecordId":"' + recalledQuote.Id + '"}',
+            ApprovalWorkItem.class
+        );
+
+        Test.startTest();
+        QuoteApprovalHistoryController.syncReviewedWorkItems(
+            new List<ApprovalWorkItem>{ newApprovedWorkItem, newRecalledWorkItem },
+            new Map<Id, ApprovalWorkItem>{
+                oldApprovedWorkItem.Id => oldApprovedWorkItem,
+                oldRecalledWorkItem.Id => oldRecalledWorkItem
+            }
+        );
+        Test.stopTest();
+
+        Map<Id, Quote> quotesById = new Map<Id, Quote>([
+            SELECT Status, Approval_Status__c, Approval_Assigned_To__c, Current_Approval_Sequence__c, Current_Approver__c
+            FROM Quote
+            WHERE Id IN :new Set<Id>{ approvedQuote.Id, recalledQuote.Id }
+        ]);
+
+        System.assertEquals('Approved', quotesById.get(approvedQuote.Id).Status);
+        System.assertEquals('Approved', quotesById.get(approvedQuote.Id).Approval_Status__c);
+        System.assertEquals(null, quotesById.get(approvedQuote.Id).Approval_Assigned_To__c);
+        System.assertEquals(null, quotesById.get(approvedQuote.Id).Current_Approval_Sequence__c);
+
+        System.assertEquals('Draft', quotesById.get(recalledQuote.Id).Status);
+        System.assertEquals(null, quotesById.get(recalledQuote.Id).Approval_Status__c);
+        System.assertEquals(null, quotesById.get(recalledQuote.Id).Approval_Assigned_To__c);
+        System.assertEquals(null, quotesById.get(recalledQuote.Id).Current_Approval_Sequence__c);
+        System.assertEquals(null, quotesById.get(recalledQuote.Id).Current_Approver__c);
+    }
+
+    @IsTest
     static void rowBuilderUsesSubmissionFallbacksAndAdminReviewFlag() {
         Quote quote = createQuote();
         Id submissionId = Id.valueOf('9iP000000000008');
@@ -1009,7 +1165,7 @@ private class QuoteApprovalHistoryControllerTest {
             Name = 'Approval History Opportunity ' + suffix,
             AccountId = account.Id,
             Primary_Contact__c = contact.Id,
-            StageName = 'Prospecting',
+            StageName = 'Identify',
             CloseDate = Date.today().addDays(30)
         );
         insert opportunity;

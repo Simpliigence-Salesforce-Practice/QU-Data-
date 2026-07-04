@@ -6,11 +6,13 @@ public without sharing class QuoteApprovalApprovedEmailController {
     public Quote getQuoteRecord() {
         if (quoteRecord == null && quoteId != null) {
             quoteRecord = [
-                SELECT Id, Name, QuoteNumber, Status,
+                SELECT Id, Name, QuoteNumber, Status, Quote_Number_Text__c,
                     Owner.Name,
                     Account.Owner.Name,
                     Opportunity.Name,
-                    Opportunity.Region__c
+                    Opportunity.Opportunity_Number__c,
+                    Opportunity.Rogers_Opp_ID__c,
+                    Opportunity.Account.Region__c
                 FROM Quote
                 WHERE Id = :quoteId
                 LIMIT 1
@@ -32,7 +34,7 @@ public without sharing class QuoteApprovalApprovedEmailController {
 
     public String getQuoteNumber() {
         Quote record = getQuoteRecord();
-        return record == null ? null : record.QuoteNumber;
+        return record == null ? null : record.Quote_Number_Text__c;
     }
 
     public String getQuoteName() {
@@ -57,8 +59,29 @@ public without sharing class QuoteApprovalApprovedEmailController {
         return record == null || record.Opportunity == null ? null : record.Opportunity.Name;
     }
 
+    public String getOpportunityNumber() {
+        Quote record = getQuoteRecord();
+        return record == null || record.Opportunity == null
+            ? null
+            : firstNonBlank(new List<String>{
+                record.Opportunity.Opportunity_Number__c,
+                record.Opportunity.Rogers_Opp_ID__c
+            });
+    }
+
     public String getRegion() {
         Quote record = getQuoteRecord();
-        return record == null || record.Opportunity == null ? null : record.Opportunity.Region__c;
+        return record == null || record.Opportunity == null || record.Opportunity.Account == null
+            ? null
+            : record.Opportunity.Account.Region__c;
+    }
+
+    private static String firstNonBlank(List<String> values) {
+        for (String value : values) {
+            if (!String.isBlank(value)) {
+                return value;
+            }
+        }
+        return '';
     }
 }

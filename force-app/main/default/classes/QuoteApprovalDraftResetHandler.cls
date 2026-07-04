@@ -26,6 +26,9 @@ public without sharing class QuoteApprovalDraftResetHandler {
             if (oldQuote == null || oldQuote.Approval_Status__c != STATUS_PENDING_APPROVAL) {
                 continue;
             }
+            if (quoteRecord.Status == 'Draft' && oldQuote.Status != 'Draft') {
+                continue;
+            }
 
             for (String fieldName : quoteRecord.getPopulatedFieldsAsMap().keySet()) {
                 if (fieldName == 'Id' || !quoteFields.containsKey(fieldName)) {
@@ -71,7 +74,11 @@ public without sharing class QuoteApprovalDraftResetHandler {
             if (
                 oldQuote == null ||
                 !APPROVAL_REASON_PREVIEW_STATUSES.contains(quoteRecord.Status) ||
-                oldQuote.Status == quoteRecord.Status
+                oldQuote.Status == quoteRecord.Status ||
+                (
+                    quoteRecord.Approval_Status__c == STATUS_PENDING_APPROVAL &&
+                    !String.isBlank(quoteRecord.Approval_Reasons__c)
+                )
             ) {
                 continue;
             }

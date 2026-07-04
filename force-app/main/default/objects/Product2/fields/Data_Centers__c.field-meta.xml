@@ -54,6 +54,16 @@
                 <default>false</default>
                 <label>Edm2</label>
             </value>
+            <value>
+                <fullName>Ott1</fullName>
+                <default>false</default>
+                <label>Ott1</label>
+            </value>
+            <value>
+                <fullName>MTL2</fullName>
+                <default>false</default>
+                <label>MTL2</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
     <visibleLines>4</visibleLines>

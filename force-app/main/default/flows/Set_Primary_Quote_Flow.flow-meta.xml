@@ -78,6 +78,27 @@
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>fault_custom_Error</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    CONTAINS({!$Flow.FaultMessage}, &quot;REQUIRED_FIELD_MISSING:&quot;),
+    MID(
+        {!$Flow.FaultMessage}, 
+        FIND(&quot;REQUIRED_FIELD_MISSING:&quot;, {!$Flow.FaultMessage}), 
+        FIND(&quot;.&quot;, {!$Flow.FaultMessage}, FIND(&quot;REQUIRED_FIELD_MISSING:&quot;, {!$Flow.FaultMessage})) - FIND(&quot;REQUIRED_FIELD_MISSING:&quot;, {!$Flow.FaultMessage})
+    ),
+    IF(
+        CONTAINS({!$Flow.FaultMessage}, &quot;FIELD_CUSTOM_VALIDATION_EXCEPTION:&quot;),
+        MID(
+            {!$Flow.FaultMessage},
+            FIND(&quot;FIELD_CUSTOM_VALIDATION_EXCEPTION:&quot;, {!$Flow.FaultMessage}) + 34,
+            FIND(&quot;.&quot;, {!$Flow.FaultMessage}, FIND(&quot;FIELD_CUSTOM_VALIDATION_EXCEPTION:&quot;, {!$Flow.FaultMessage})) - (FIND(&quot;FIELD_CUSTOM_VALIDATION_EXCEPTION:&quot;, {!$Flow.FaultMessage}) + 34)
+        ),
+        {!$Flow.FaultMessage}
+    )
+)</expression>
+    </formulas>
     <interviewLabel>Set Primary Quote Flow {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Set Primary Quote Flow</label>
     <loops>
@@ -122,6 +143,10 @@
         <connector>
             <targetReference>Does_an_existing_primary_quote_exist</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>OpportunityId</field>
@@ -157,6 +182,9 @@
         <connector>
             <targetReference>Get_Quote_Records</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -177,6 +205,10 @@
         <connector>
             <targetReference>Success_Screen</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -231,6 +263,10 @@
         <connector>
             <targetReference>Success_Screen_First_Record</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -285,6 +321,10 @@
         <connector>
             <targetReference>Sync_Quote_to_Opportunity</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <inputReference>Quotes_To_Update</inputReference>
     </recordUpdates>
     <recordUpdates>
@@ -295,6 +335,10 @@
         <connector>
             <targetReference>Loop_Over_Quotes</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -319,6 +363,10 @@
         <connector>
             <targetReference>Sync_Quote_to_Opportunity2</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -392,6 +440,31 @@
         <nextOrFinishButtonLabel>Update</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Message</name>
+        <label>Error Message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Custom_Error</name>
+            <fieldText>&lt;p&gt;!Error: {!fault_custom_Error}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Done</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Success_Screen</name>

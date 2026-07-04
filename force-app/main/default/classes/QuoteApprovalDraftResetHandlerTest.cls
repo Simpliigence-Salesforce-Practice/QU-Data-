@@ -50,14 +50,19 @@ private class QuoteApprovalDraftResetHandlerTest {
     @IsTest
     static void statusBackToDraftClearsStaleApprovalFields() {
         Quote quoteRecord = createQuote('In Review', 'Pending Approval');
-        quoteRecord.Approval_Reasons__c = '10. Solution Architect - Custom SLA';
-        quoteRecord.Approval_Assigned_To__c = UserInfo.getUserId();
-        quoteRecord.Current_Approver__c = UserInfo.getUserId();
-        quoteRecord.Current_Approval_Sequence__c = 10;
-        update quoteRecord;
+        update new Quote(
+            Id = quoteRecord.Id,
+            Approval_Reasons__c = '10. Solution Architect - Custom SLA',
+            Approval_Assigned_To__c = UserInfo.getUserId(),
+            Current_Approver__c = UserInfo.getUserId(),
+            Current_Approval_Sequence__c = 10
+        );
 
-        quoteRecord.Status = 'Draft';
-        update quoteRecord;
+        update new Quote(
+            Id = quoteRecord.Id,
+            Status = 'Draft',
+            Approval_Status__c = null
+        );
 
         Quote updatedQuote = [
             SELECT Status, Approval_Status__c, Approval_Reasons__c, Approval_Assigned_To__c,
@@ -78,13 +83,15 @@ private class QuoteApprovalDraftResetHandlerTest {
     static void rejectionStatusIsPreservedWhenQuoteReturnsToDraft() {
         Quote quoteRecord = createQuote('In Review', 'Pending Approval');
 
-        quoteRecord.Status = 'Draft';
-        quoteRecord.Approval_Status__c = 'Rejected';
-        quoteRecord.Approval_Reasons__c = 'Rejected approval reason';
-        quoteRecord.Approval_Assigned_To__c = UserInfo.getUserId();
-        quoteRecord.Current_Approver__c = UserInfo.getUserId();
-        quoteRecord.Current_Approval_Sequence__c = 10;
-        update quoteRecord;
+        update new Quote(
+            Id = quoteRecord.Id,
+            Status = 'Draft',
+            Approval_Status__c = 'Rejected',
+            Approval_Reasons__c = 'Rejected approval reason',
+            Approval_Assigned_To__c = UserInfo.getUserId(),
+            Current_Approver__c = UserInfo.getUserId(),
+            Current_Approval_Sequence__c = 10
+        );
 
         Quote updatedQuote = [
             SELECT Status, Approval_Status__c, Approval_Reasons__c, Approval_Assigned_To__c,
@@ -177,7 +184,7 @@ private class QuoteApprovalDraftResetHandlerTest {
             Name = 'Draft Reset Opportunity',
             AccountId = account.Id,
             Primary_Contact__c = contact.Id,
-            StageName = 'Prospecting',
+            StageName = 'Identify',
             CloseDate = Date.today().addDays(30)
         );
         insert opportunity;

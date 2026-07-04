@@ -8,10 +8,6 @@
     <picklistValues>
         <picklist>ForecastCategoryName</picklist>
         <values>
-            <fullName>Best Case</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Closed</fullName>
             <default>false</default>
         </values>
@@ -25,6 +21,10 @@
         </values>
         <values>
             <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upside</fullName>
             <default>false</default>
         </values>
     </picklistValues>

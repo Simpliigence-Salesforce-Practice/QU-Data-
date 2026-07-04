@@ -14,6 +14,10 @@ public without sharing class QuoteApprovalFinalApprovalEmailHandler {
     @TestVisible
     private static Id orgWideEmailAddressIdForTest;
     @TestVisible
+    private static Id recipientIdForTest;
+    @TestVisible
+    private static Set<Id> recipientIdsForTest = new Set<Id>();
+    @TestVisible
     private static String emailTemplateSubjectForTest;
     @TestVisible
     private static String emailTemplateBodyForTest;
@@ -25,13 +29,15 @@ public without sharing class QuoteApprovalFinalApprovalEmailHandler {
 
         List<Quote> quotes = [
             SELECT Id, Name, QuoteNumber, OwnerId, Owner.Name,
-                Opportunity.Name, Opportunity.Rogers_Opp_ID__c
+                Account.OwnerId,
+                Opportunity.OwnerId, Opportunity.Name, Opportunity.Rogers_Opp_ID__c,
+                Opportunity.Account.OwnerId
             FROM Quote
             WHERE Id = :quoteId
             LIMIT 1
         ];
 
-        if (quotes.isEmpty() || quotes[0].OwnerId == null) {
+        if (quotes.isEmpty() || resolveRecipientIds(quotes[0]).isEmpty()) {
             return;
         }
 
@@ -51,45 +57,85 @@ public without sharing class QuoteApprovalFinalApprovalEmailHandler {
 
     private static void sendEmail(Quote quoteRecord) {
         String quoteUrl = buildQuoteUrl(quoteRecord.Id);
-        User recipient = [
+        Set<Id> recipientIds = resolveRecipientIds(quoteRecord);
+        Map<Id, User> recipientsById = new Map<Id, User>([
             SELECT Id, Name
             FROM User
-            WHERE Id = :quoteRecord.OwnerId
-            LIMIT 1
-        ];
+            WHERE Id IN :recipientIds
+        ]);
         Boolean useInjectedTemplate = Test.isRunningTest()
             && emailTemplateSubjectForTest != null
             && emailTemplateBodyForTest != null;
-        EmailContent emailContent = useInjectedTemplate
-            ? buildEmailContent(recipient, quoteRecord, quoteUrl)
-            : null;
-
-        if (useInjectedTemplate) {
-            sentEmailCountForTest++;
-            emailSubjectForTest = emailContent.subject;
-            emailBodyForTest = emailContent.plainBody;
-            emailHtmlBodyForTest = emailContent.htmlBody;
-        }
-
-        Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
-        email.setTargetObjectId(quoteRecord.OwnerId);
-        email.setWhatId(quoteRecord.Id);
-        email.setSaveAsActivity(false);
-
-        if (useInjectedTemplate) {
-            email.setSubject(emailContent.subject);
-            email.setPlainTextBody(emailContent.plainBody);
-            email.setHtmlBody(emailContent.htmlBody);
-        } else {
-            email.setTemplateId(getEmailTemplateId());
-        }
-
+        List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
         Id orgWideEmailAddressId = getOrgWideEmailAddressId();
-        if (orgWideEmailAddressId != null) {
-            email.setOrgWideEmailAddressId(orgWideEmailAddressId);
+
+        for (Id recipientId : recipientIds) {
+            User recipient = recipientsById.get(recipientId);
+            if (recipient == null) {
+                continue;
+            }
+
+            EmailContent emailContent = useInjectedTemplate
+                ? buildEmailContent(recipient, quoteRecord, quoteUrl)
+                : null;
+
+            if (useInjectedTemplate) {
+                sentEmailCountForTest++;
+                recipientIdForTest = recipientId;
+                recipientIdsForTest.add(recipientId);
+                emailSubjectForTest = emailContent.subject;
+                emailBodyForTest = emailContent.plainBody;
+                emailHtmlBodyForTest = emailContent.htmlBody;
+            }
+
+            Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
+            email.setTargetObjectId(recipientId);
+            email.setWhatId(quoteRecord.Id);
+            email.setSaveAsActivity(false);
+
+            if (useInjectedTemplate) {
+                email.setSubject(emailContent.subject);
+                email.setPlainTextBody(emailContent.plainBody);
+                email.setHtmlBody(emailContent.htmlBody);
+            } else {
+                email.setTemplateId(getEmailTemplateId());
+            }
+
+            if (orgWideEmailAddressId != null) {
+                email.setOrgWideEmailAddressId(orgWideEmailAddressId);
+            }
+
+            emails.add(email);
         }
 
-        Messaging.sendEmail(new Messaging.SingleEmailMessage[]{ email });
+        if (!emails.isEmpty()) {
+            Messaging.sendEmail(emails);
+        }
+    }
+
+    private static Set<Id> resolveRecipientIds(Quote quoteRecord) {
+        Set<Id> recipientIds = new Set<Id>();
+        if (quoteRecord == null) {
+            return recipientIds;
+        }
+
+        if (quoteRecord.Opportunity != null && quoteRecord.Opportunity.OwnerId != null) {
+            recipientIds.add(quoteRecord.Opportunity.OwnerId);
+        } else if (quoteRecord.OwnerId != null) {
+            recipientIds.add(quoteRecord.OwnerId);
+        }
+
+        if (quoteRecord.Account != null && quoteRecord.Account.OwnerId != null) {
+            recipientIds.add(quoteRecord.Account.OwnerId);
+        } else if (
+            quoteRecord.Opportunity != null &&
+            quoteRecord.Opportunity.Account != null &&
+            quoteRecord.Opportunity.Account.OwnerId != null
+        ) {
+            recipientIds.add(quoteRecord.Opportunity.Account.OwnerId);
+        }
+
+        return recipientIds;
     }
 
     private static Id getEmailTemplateId() {

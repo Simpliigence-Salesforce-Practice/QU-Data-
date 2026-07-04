@@ -1,7 +1,4 @@
 trigger QuoteLineItemCouponPricing on QuoteLineItem (before insert, before update) {
-    if (TriggerBypass.isDisabled('Disable_QuoteLineItemCouponPricing__c')) {
-        return;
-    }
     Set<Id> pricebookEntryIds = new Set<Id>();
     for (QuoteLineItem line : Trigger.new) {
         if (line.PricebookEntryId != null) {

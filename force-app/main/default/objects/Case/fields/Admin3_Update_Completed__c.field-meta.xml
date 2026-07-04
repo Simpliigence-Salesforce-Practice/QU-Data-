@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Admin3_Update_Completed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Tracks whether the related Admin3 update has been completed.</description>
+    <label>Admin3 Update Completed</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

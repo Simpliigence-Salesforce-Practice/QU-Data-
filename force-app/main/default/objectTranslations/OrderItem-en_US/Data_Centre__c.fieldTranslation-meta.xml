@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Data Centre --></label>
+    <name>Data_Centre__c</name>
+    <picklistValues>
+        <masterLabel>CAL3</masterLabel>
+        <translation><!-- CAL3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CGY1</masterLabel>
+        <translation><!-- CGY1 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CGY2</masterLabel>
+        <translation><!-- CGY2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CGY3</masterLabel>
+        <translation><!-- CGY3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EDM1</masterLabel>
+        <translation><!-- EDM1 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EDM2</masterLabel>
+        <translation><!-- EDM2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LON1</masterLabel>
+        <translation><!-- LON1 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTT2</masterLabel>
+        <translation><!-- OTT2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTT3</masterLabel>
+        <translation><!-- OTT3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TOR3</masterLabel>
+        <translation><!-- TOR3 --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -78,6 +78,7 @@ public without sharing class QuoteApprovalWorkItemNotificationHandler {
         }
 
         sendRejectedNotificationSafely(notificationTypeId, quotes[0]);
+        QuoteApprovalOppOwnerEmailHandler.notifyCurrentStatus(quoteId);
     }
 
     private static Id getNotificationTypeId() {

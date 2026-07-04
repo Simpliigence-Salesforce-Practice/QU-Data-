@@ -35,7 +35,7 @@ private class QuoteApprovalAssignedEmailControllerTest {
             AccountId = account.Id,
             Primary_Contact__c = contact.Id,
             Rogers_Opp_ID__c = 'ROGERS-ASSIGNED-EMAIL',
-            StageName = 'Prospecting',
+            StageName = 'Identify',
             CloseDate = Date.today().addDays(30)
         );
         insert opportunity;
@@ -96,27 +96,21 @@ private class QuoteApprovalAssignedEmailControllerTest {
         System.assert(controller.getApprovalUrl().contains(String.valueOf(quoteRecord.Id)));
         System.assertEquals(2, controller.getLineRows().size());
         System.assertEquals('Email Test Product', controller.getLineRows()[0].productName);
-        System.assertEquals(2, controller.getSummaryRows().size());
-        System.assertEquals('Email Test Product', controller.getSummaryRows()[0].productName);
-        System.assertEquals(100, controller.getSummaryRows()[0].unitPrice);
-        System.assertEquals(200, controller.getSummaryRows()[0].totalTcv);
-        System.assertEquals('Email Test Product', controller.getSummaryRows()[1].productName);
-        System.assertEquals(120, controller.getSummaryRows()[1].unitPrice);
-        System.assertEquals(240, controller.getSummaryRows()[1].totalTcv);
-        System.assertNotEquals(
-            controller.getSummaryRows()[0].unitPrice,
-            controller.getSummaryRows()[1].unitPrice,
-            'Duplicate products should remain as separate line-level summary rows.'
-        );
+        System.assertEquals(1, controller.getSummaryRows().size());
+        System.assertEquals('Test L3', controller.getSummaryRows()[0].category);
+        System.assertEquals(440, controller.getSummaryRows()[0].totalTcv);
+        System.assertEquals(440, controller.getSummaryRows()[0].netTcv);
 
         QuoteLineItem calculatedLine = (QuoteLineItem) JSON.deserialize(
-            '{"attributes":{"type":"QuoteLineItem"},"UnitPrice":255,"Total_Price__c":7994.25,"Margin__c":-5.26}',
+            '{"attributes":{"type":"QuoteLineItem"},"Total_Price__c":7994.25,"Net_TCV__c":7994.25,"Margin__c":-0.0526}',
             QuoteLineItem.class
         );
         QuoteApprovalAssignedEmailController.SummaryRow calculatedRow =
-            new QuoteApprovalAssignedEmailController.SummaryRow(calculatedLine);
-        System.assertEquals(255, calculatedRow.unitPrice);
+            new QuoteApprovalAssignedEmailController.SummaryRow('Calculated');
+        calculatedRow.addLine(calculatedLine);
+        System.assertEquals('Calculated', calculatedRow.category);
         System.assertEquals(7994.25, calculatedRow.totalTcv);
+        System.assertEquals(7994.25, calculatedRow.netTcv);
         System.assertEquals(-5.26, calculatedRow.marginPercent);
         System.assertEquals(-420.49755, calculatedRow.marginAmount);
     }

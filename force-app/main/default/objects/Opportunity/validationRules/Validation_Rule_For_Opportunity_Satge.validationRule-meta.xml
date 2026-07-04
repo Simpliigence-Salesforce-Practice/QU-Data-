@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validation_Rule_For_Opportunity_Satge</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(StageName),
+    NOT(HasQuote__c),
+    NOT(
+        OR(
+            ISPICKVAL(StageName, &quot;Identify&quot;),
+            ISPICKVAL(StageName, &quot;Needs Analysis&quot;)
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>QUOTE REQUIRED! A Quote must exist on this Opportunity before advancing the Stage beyond Identify or Needs Analysis. Please add a Quote and try again.</errorMessage>
+</ValidationRule>

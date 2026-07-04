@@ -15,9 +15,9 @@
                 <label>MECA</label>
             </value>
             <value>
-                <fullName>Q Data Standard</fullName>
+                <fullName>Qu Data Standard</fullName>
                 <default>false</default>
-                <label>Q Data Standard</label>
+                <label>Qu Data Standard</label>
             </value>
         </valueSetDefinition>
     </valueSet>

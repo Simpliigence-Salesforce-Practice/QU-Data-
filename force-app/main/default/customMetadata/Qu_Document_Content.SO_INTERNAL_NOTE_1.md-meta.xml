@@ -3,15 +3,15 @@
     <label>Service Order - Internal Note 1</label>
     <protected>false</protected>
     <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string">[Internal note - If additional terms are required, please request assistance from Qu’s legal department]</value>
+    </values>
+    <values>
         <field>Document__c</field>
         <value xsi:type="xsd:string">SERVICE_ORDER</value>
     </values>
     <values>
         <field>Key__c</field>
         <value xsi:type="xsd:string">INTERNAL_NOTE_1</value>
-    </values>
-    <values>
-        <field>Body__c</field>
-        <value xsi:type="xsd:string">[Internal note - If additional terms are required, please request assistance from Qu&#8217;s legal department]</value>
     </values>
 </CustomMetadata>

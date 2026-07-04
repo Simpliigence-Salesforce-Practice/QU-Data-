@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sub-Industry --></label>
+    <name>Subindustry__c</name>
+    <picklistValues>
+        <masterLabel>Aboriginal public administration</masterLabel>
+        <translation><!-- Aboriginal public administration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accomodation services</masterLabel>
+        <translation><!-- Accomodation services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Administrative and support</masterLabel>
+        <translation><!-- Administrative and support --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ambulatory health care services</masterLabel>
+        <translation><!-- Ambulatory health care services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Apartment and condominium construction</masterLabel>
+        <translation><!-- Apartment and condominium construction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Arts, Sports,  Entertainment and Recreation</masterLabel>
+        <translation><!-- Arts, Sports,  Entertainment and Recreation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Banking</masterLabel>
+        <translation><!-- Banking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cable Companies (MSOs)</masterLabel>
+        <translation><!-- Cable Companies (MSOs) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Commercial building construction</masterLabel>
+        <translation><!-- Commercial building construction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Construction</masterLabel>
+        <translation><!-- Construction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Domestic Carriers</masterLabel>
+        <translation><!-- Domestic Carriers --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Educational Services</masterLabel>
+        <translation><!-- Educational Services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Federal government</masterLabel>
+        <translation><!-- Federal government --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Financial Services</masterLabel>
+        <translation><!-- Financial Services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Food Services, restaurants and bars</masterLabel>
+        <translation><!-- Food Services, restaurants and bars --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Global Carriers</masterLabel>
+        <translation><!-- Global Carriers --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Home builders</masterLabel>
+        <translation><!-- Home builders --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hospitals</masterLabel>
+        <translation><!-- Hospitals --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hyperscalers</masterLabel>
+        <translation><!-- Hyperscalers --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Industrial building construction</masterLabel>
+        <translation><!-- Industrial building construction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Insurance</masterLabel>
+        <translation><!-- Insurance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>International and other extra-territorial administration</masterLabel>
+        <translation><!-- International and other extra-territorial administration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Local, municipal and regional administration</masterLabel>
+        <translation><!-- Local, municipal and regional administration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Managed Service Providers</masterLabel>
+        <translation><!-- Managed Service Providers --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Management of Companies and Enterprises</masterLabel>
+        <translation><!-- Management of Companies and Enterprises --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manufacturing</masterLabel>
+        <translation><!-- Manufacturing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mining, Quarrying, Oil and Gas Extraction</masterLabel>
+        <translation><!-- Mining, Quarrying, Oil and Gas Extraction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Motor vehicle manufacturing</masterLabel>
+        <translation><!-- Motor vehicle manufacturing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nursing and residential care facilities</masterLabel>
+        <translation><!-- Nursing and residential care facilities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Services</masterLabel>
+        <translation><!-- Other Services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Transportation</masterLabel>
+        <translation><!-- Other Transportation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pharmaceutical and Medicine Manufacturing</masterLabel>
+        <translation><!-- Pharmaceutical and Medicine Manufacturing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Police Services</masterLabel>
+        <translation><!-- Police Services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Private health facilities</masterLabel>
+        <translation><!-- Private health facilities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Professional, Scientific and Technical Services</masterLabel>
+        <translation><!-- Professional, Scientific and Technical Services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Provincia and territorial public administration</masterLabel>
+        <translation><!-- Provincia and territorial public administration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Real Estate Investment Trust (REIT)</masterLabel>
+        <translation><!-- Real Estate Investment Trust (REIT) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Real Estate, Rental and Leasing</masterLabel>
+        <translation><!-- Real Estate, Rental and Leasing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail Trade</masterLabel>
+        <translation><!-- Retail Trade --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TPIA</masterLabel>
+        <translation><!-- TPIA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Truck Transportation</masterLabel>
+        <translation><!-- Truck Transportation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilities</masterLabel>
+        <translation><!-- Utilities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utility (Telecom Provider)</masterLabel>
+        <translation><!-- Utility (Telecom Provider) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Waste management and remediation services</masterLabel>
+        <translation><!-- Waste management and remediation services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wharehousing, Storage &amp; Logistics</masterLabel>
+        <translation><!-- Wharehousing, Storage &amp; Logistics --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wholesales Trade</masterLabel>
+        <translation><!-- Wholesales Trade --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,14 +1,18 @@
 @IsTest
 private class QuoteApprovalFinalEmailTest {
     @IsTest
-    static void sendsApprovedConfirmationToQuoteOwner() {
-        Quote quoteRecord = createQuote();
+    static void sendsApprovedConfirmationToOpportunityOwner() {
+        User opportunityOwner = createUser('finalown');
+        Id quoteOwnerId = UserInfo.getUserId();
+        Quote quoteRecord = createQuote(opportunityOwner.Id, quoteOwnerId);
         QuoteApprovalFinalApprovalEmailHandler.sentEmailCountForTest = 0;
         QuoteApprovalFinalApprovalEmailHandler.failedEmailCountForTest = 0;
         QuoteApprovalFinalApprovalEmailHandler.emailSubjectForTest = null;
         QuoteApprovalFinalApprovalEmailHandler.emailBodyForTest = null;
         QuoteApprovalFinalApprovalEmailHandler.emailHtmlBodyForTest = null;
         QuoteApprovalFinalApprovalEmailHandler.orgWideEmailAddressIdForTest = null;
+        QuoteApprovalFinalApprovalEmailHandler.recipientIdForTest = null;
+        QuoteApprovalFinalApprovalEmailHandler.recipientIdsForTest.clear();
         QuoteApprovalFinalApprovalEmailHandler.emailTemplateSubjectForTest =
             'Quote {!Quote.QuoteNumber} has been approved';
         QuoteApprovalFinalApprovalEmailHandler.emailTemplateBodyForTest =
@@ -24,9 +28,17 @@ private class QuoteApprovalFinalEmailTest {
         Test.stopTest();
 
         System.assertEquals(
-            1,
+            2,
             QuoteApprovalFinalApprovalEmailHandler.sentEmailCountForTest,
-            'Final approval should send one confirmation email to the quote owner.'
+            'Final approval should send confirmation emails to the opportunity owner and account owner.'
+        );
+        System.assert(
+            QuoteApprovalFinalApprovalEmailHandler.recipientIdsForTest.contains(opportunityOwner.Id),
+            'Final approval emails should go to the Opportunity Owner.'
+        );
+        System.assert(
+            QuoteApprovalFinalApprovalEmailHandler.recipientIdsForTest.contains(quoteOwnerId),
+            'Final approval emails should also go to the Account Owner.'
         );
         System.assertEquals(
             0,
@@ -38,8 +50,8 @@ private class QuoteApprovalFinalEmailTest {
             'The confirmation email subject should identify the quote number.'
         );
         System.assert(
-            QuoteApprovalFinalApprovalEmailHandler.emailBodyForTest.contains('Hello ' + UserInfo.getName()),
-            'The confirmation email should identify the sales rep.'
+            QuoteApprovalFinalApprovalEmailHandler.emailBodyForTest.contains('Hello '),
+            'The confirmation email should identify the recipient.'
         );
         System.assert(
             QuoteApprovalFinalApprovalEmailHandler.emailBodyForTest.contains('Quote# ' + quoteRecord.QuoteNumber),
@@ -69,6 +81,7 @@ private class QuoteApprovalFinalEmailTest {
     static void ignoresMissingQuoteId() {
         QuoteApprovalFinalApprovalEmailHandler.sentEmailCountForTest = 0;
         QuoteApprovalFinalApprovalEmailHandler.failedEmailCountForTest = 0;
+        QuoteApprovalFinalApprovalEmailHandler.recipientIdsForTest.clear();
 
         Test.startTest();
         QuoteApprovalFinalApprovalEmailHandler.notifyQuoteOwnerApproved(null);
@@ -78,7 +91,7 @@ private class QuoteApprovalFinalEmailTest {
         System.assertEquals(0, QuoteApprovalFinalApprovalEmailHandler.failedEmailCountForTest);
     }
 
-    private static Quote createQuote() {
+    private static Quote createQuote(Id opportunityOwnerId, Id quoteOwnerId) {
         String suffix = uniqueSuffix();
         Account account = new Account(
             Name = 'Final Approval Email Account ' + suffix,
@@ -106,12 +119,15 @@ private class QuoteApprovalFinalEmailTest {
         );
         insert contact;
 
+        Id standardPricebookId = Test.getStandardPricebookId();
         Opportunity opportunity = new Opportunity(
             Name = 'Final Approval Email Opportunity',
             AccountId = account.Id,
+            OwnerId = opportunityOwnerId,
             Primary_Contact__c = contact.Id,
             Rogers_Opp_ID__c = 'ROGERS-FINAL-EMAIL',
-            StageName = 'Prospecting',
+            Pricebook2Id = standardPricebookId,
+            StageName = 'Identify',
             CloseDate = Date.today().addDays(30)
         );
         insert opportunity;
@@ -120,14 +136,43 @@ private class QuoteApprovalFinalEmailTest {
             Name = 'Final Approval Email Quote',
             OpportunityId = opportunity.Id,
             ContactId = contact.Id,
-            Pricebook2Id = Test.getStandardPricebookId(),
+            Pricebook2Id = standardPricebookId,
+            OwnerId = quoteOwnerId,
             Status = 'Approved'
         );
         insert quoteRecord;
         return [
-            SELECT Id, Name, QuoteNumber, Opportunity.Name, Opportunity.Rogers_Opp_ID__c
+            SELECT Id, Name, QuoteNumber, Opportunity.Name, Opportunity.OwnerId, Opportunity.Rogers_Opp_ID__c
             FROM Quote
             WHERE Id = :quoteRecord.Id
+            LIMIT 1
+        ];
+    }
+
+    private static User createUser(String aliasPrefix) {
+        String suffix = uniqueSuffix();
+        Profile profileRecord = [
+            SELECT Id
+            FROM Profile
+            WHERE UserType = 'Standard'
+            LIMIT 1
+        ];
+        User userRecord = new User(
+            Alias = aliasPrefix.left(7),
+            Email = aliasPrefix + '.' + suffix + '@example.com',
+            EmailEncodingKey = 'UTF-8',
+            LastName = aliasPrefix + suffix,
+            LanguageLocaleKey = 'en_US',
+            LocaleSidKey = 'en_US',
+            ProfileId = profileRecord.Id,
+            TimeZoneSidKey = 'America/New_York',
+            UserName = aliasPrefix + '.' + suffix + '@example.com'
+        );
+        insert userRecord;
+        return [
+            SELECT Id, Name
+            FROM User
+            WHERE Id = :userRecord.Id
             LIMIT 1
         ];
     }

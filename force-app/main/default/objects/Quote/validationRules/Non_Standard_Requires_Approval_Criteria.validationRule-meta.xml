@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Standard_Requires_Approval_Criteria</fullName>
+    <active>true</active>
+    <description>Requires at least one approval criteria value when a quote is marked Non Standard.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Standard_Non_Standard__c, &quot;Non Standard&quot;),
+    NOT(
+        OR(
+            Custom_SLA__c,
+            Non_Standard_Commercial_Terms__c,
+            Non_Standard_Legal_Terms__c,
+            Simple_Self_Quote__c,
+            Complex_Custom_Product_Service__c,
+            Renewal_Existing_Terms_Colocation__c,
+            NOT(ISBLANK(Capacity_Reservation_KW__c))
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Standard_Non_Standard__c</errorDisplayField>
+    <errorMessage>Select at least one approval criteria when it is Nonstandard</errorMessage>
+</ValidationRule>

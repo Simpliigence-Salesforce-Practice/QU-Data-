@@ -138,10 +138,11 @@ private class QuSimpleApprovalSubmitActionTest {
         System.assert(response.message.startsWith('Submitted to'), 'Response should confirm submission.');
 
         Quote updatedQuote = [
-            SELECT Approval_Assigned_To__c, Approval_Status__c, Current_Approval_Sequence__c, Approval_Reasons__c
+            SELECT Status, Approval_Assigned_To__c, Approval_Status__c, Current_Approval_Sequence__c, Approval_Reasons__c
             FROM Quote
             WHERE Id = :quote.Id
         ];
+        System.assertEquals('In Review', updatedQuote.Status);
         System.assertEquals(UserInfo.getUserId(), updatedQuote.Approval_Assigned_To__c);
         System.assertEquals('Pending Approval', updatedQuote.Approval_Status__c);
         System.assertEquals(10, updatedQuote.Current_Approval_Sequence__c);
@@ -225,10 +226,11 @@ private class QuSimpleApprovalSubmitActionTest {
         );
 
         Quote updatedQuote = [
-            SELECT Approval_Status__c, Approval_Reasons__c
+            SELECT Status, Approval_Status__c, Approval_Reasons__c
             FROM Quote
             WHERE Id = :quote.Id
         ];
+        System.assertEquals('In Review', updatedQuote.Status);
         System.assertEquals('Pending Approval', updatedQuote.Approval_Status__c);
         System.assertEquals(
             'Existing in-progress approval submission: AS-TEST-0001',
@@ -263,27 +265,47 @@ private class QuSimpleApprovalSubmitActionTest {
     }
 
     private static Quote createQuote() {
-        Account account = new Account(Name = 'Simple Approval Account');
-        insert account;
+        String uniqueSuffix = String.valueOf(Math.abs(Crypto.getRandomInteger()));
+        Database.DMLOptions duplicateRuleOptions = new Database.DMLOptions();
+        duplicateRuleOptions.DuplicateRuleHeader.allowSave = true;
+
+        Account account = new Account(
+            Name = 'Simple Approval Account ' + uniqueSuffix,
+            BillingStreet = '1 Test Street',
+            BillingCity = 'Toronto',
+            BillingState = 'Ontario',
+            BillingPostalCode = 'M5V 1A1',
+            BillingCountry = 'Canada',
+            ShippingStreet = '1 Test Street',
+            ShippingCity = 'Toronto',
+            ShippingState = 'Ontario',
+            ShippingPostalCode = 'M5V 1A1',
+            ShippingCountry = 'Canada'
+        );
+        Database.insert(account, duplicateRuleOptions);
 
         Contact contact = new Contact(
             FirstName = 'Simple',
-            LastName = 'Approval',
-            AccountId = account.Id
+            LastName = 'Approval ' + uniqueSuffix,
+            AccountId = account.Id,
+            Email = 'simple.approval.' + uniqueSuffix + '@example.com',
+            Phone = '555-0101',
+            Role__c = 'Signatory',
+            Title = 'Approval Tester'
         );
-        insert contact;
+        Database.insert(contact, duplicateRuleOptions);
 
         Opportunity opportunity = new Opportunity(
-            Name = 'Simple Approval Opportunity',
+            Name = 'Simple Approval Opportunity ' + uniqueSuffix,
             AccountId = account.Id,
             Primary_Contact__c = contact.Id,
-            StageName = 'Prospecting',
+            StageName = 'Identify',
             CloseDate = Date.today().addDays(30)
         );
         insert opportunity;
 
         Quote quote = new Quote(
-            Name = 'Simple Approval Quote',
+            Name = 'Simple Approval Quote ' + uniqueSuffix,
             OpportunityId = opportunity.Id,
             ContactId = contact.Id,
             Pricebook2Id = Test.getStandardPricebookId(),

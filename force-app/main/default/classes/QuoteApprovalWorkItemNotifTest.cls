@@ -209,7 +209,7 @@ private class QuoteApprovalWorkItemNotifTest {
             AccountId = account.Id,
             Primary_Contact__c = contact.Id,
             Rogers_Opp_ID__c = 'ROGERS-NOTIFICATION',
-            StageName = 'Prospecting',
+            StageName = 'Identify',
             CloseDate = Date.today().addDays(30)
         );
         insert opportunity;

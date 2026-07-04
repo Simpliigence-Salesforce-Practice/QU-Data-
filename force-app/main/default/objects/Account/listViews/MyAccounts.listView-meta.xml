@@ -3,6 +3,7 @@
     <fullName>MyAccounts</fullName>
     <columns>ACCOUNT.NAME</columns>
     <columns>ACCOUNT.ADDRESS2_STREET</columns>
+    <columns>Contract_Type__c</columns>
     <columns>ACCOUNT.ADDRESS2_CITY</columns>
     <columns>ACCOUNT.ADDRESS2_STATE</columns>
     <columns>ACCOUNT.ADDRESS2_COUNTRY</columns>

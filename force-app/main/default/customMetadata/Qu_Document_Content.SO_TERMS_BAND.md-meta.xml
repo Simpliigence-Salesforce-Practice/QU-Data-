@@ -3,15 +3,15 @@
     <label>Service Order - Terms Band</label>
     <protected>false</protected>
     <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string">TERMS</value>
+    </values>
+    <values>
         <field>Document__c</field>
         <value xsi:type="xsd:string">SERVICE_ORDER</value>
     </values>
     <values>
         <field>Key__c</field>
         <value xsi:type="xsd:string">TERMS_BAND</value>
-    </values>
-    <values>
-        <field>Body__c</field>
-        <value xsi:type="xsd:string">TERMS</value>
     </values>
 </CustomMetadata>

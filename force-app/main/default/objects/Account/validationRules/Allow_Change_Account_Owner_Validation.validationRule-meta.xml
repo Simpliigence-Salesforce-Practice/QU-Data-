@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allow_Change_Account_Owner_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(OwnerId),
+    NOT(
+        OR(
+            $Profile.Name = &quot;System Administrator&quot;,
+            $Profile.Name = &quot;Qu System Administrator&quot;
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Only System Administrators are allowed to change the Account Owner.</errorMessage>
+</ValidationRule>

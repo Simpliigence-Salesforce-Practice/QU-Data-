@@ -3,15 +3,15 @@
     <label>MECA - Clause 5</label>
     <protected>false</protected>
     <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string">This Amendment, including the Product Quotation below is valid for the Customer&amp;#8217;s acceptance for a period of sixty (60) days from the date of its issuance by the Company. Despite any such acceptance by the Customer, this Amendment is subject to the approval of the Company.</value>
+    </values>
+    <values>
         <field>Document__c</field>
         <value xsi:type="xsd:string">MECA_AMENDMENT</value>
     </values>
     <values>
         <field>Key__c</field>
         <value xsi:type="xsd:string">CLAUSE_5</value>
-    </values>
-    <values>
-        <field>Body__c</field>
-        <value xsi:type="xsd:string"><![CDATA[This Amendment, including the Product Quotation below is valid for the Customer&#8217;s acceptance for a period of sixty (60) days from the date of its issuance by the Company. Despite any such acceptance by the Customer, this Amendment is subject to the approval of the Company.]]></value>
     </values>
 </CustomMetadata>

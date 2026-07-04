@@ -3,15 +3,15 @@
     <label>Service Order - Internal Note 2</label>
     <protected>false</protected>
     <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string">[Internal note: if there is not enough space in the table above, scheduled pages may be added to this Service Order]</value>
+    </values>
+    <values>
         <field>Document__c</field>
         <value xsi:type="xsd:string">SERVICE_ORDER</value>
     </values>
     <values>
         <field>Key__c</field>
         <value xsi:type="xsd:string">INTERNAL_NOTE_2</value>
-    </values>
-    <values>
-        <field>Body__c</field>
-        <value xsi:type="xsd:string">[Internal note: if there is not enough space in the table above, scheduled pages may be added to this Service Order]</value>
     </values>
 </CustomMetadata>

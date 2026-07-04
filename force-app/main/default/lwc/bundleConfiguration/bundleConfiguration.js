@@ -16,7 +16,6 @@ const REQUIRED_RULES_BY_BUNDLE = {
   },
   vpc: {
     groupRequirements: [
-      { label: 'Firewall Services', tokens: ['firewallservices'] },
       { label: 'Managed Backup', tokens: ['managedbackup'] },
       { label: 'Professional Services', tokens: ['professionalservices'] }
     ]
@@ -522,7 +521,7 @@ export default class BundleConfiguration extends LightningElement {
   }
 
   shouldShowGroupDataCenterSelector(group) {
-    return this.getGroupDataCenterOptions(group).length > 1;
+    return this.isDataCenterSourceGroup(group) && this.getGroupDataCenterOptions(group).length > 1;
   }
 
   shouldShowCabinetsValidationText(group) {
@@ -530,13 +529,23 @@ export default class BundleConfiguration extends LightningElement {
   }
 
   requiresDataCenter(selectedItem) {
-    return selectedItem.allowedDataCenterOptions?.length > 0;
+    const selectedGroup = this.bundleGroups.find((group) => group.id === selectedItem.groupId);
+    return (
+      (this.isDataCenterSourceGroup(selectedGroup) ||
+        this.isDataCenterDependentGroup(selectedGroup)) &&
+      selectedItem.allowedDataCenterOptions?.length > 0
+    );
   }
 
   resolveSelectedDataCenter(selectedItem) {
     const allowedOptions = selectedItem.allowedDataCenterOptions || [];
+    const selectedGroup = this.bundleGroups.find((group) => group.id === selectedItem.groupId);
 
-    if (!allowedOptions.length) {
+    if (
+      !allowedOptions.length ||
+      (!this.isDataCenterSourceGroup(selectedGroup) &&
+        !this.isDataCenterDependentGroup(selectedGroup))
+    ) {
       return null;
     }
 
@@ -544,10 +553,11 @@ export default class BundleConfiguration extends LightningElement {
       return allowedOptions[0];
     }
 
-    const selectedGroup = this.bundleGroups.find((group) => group.id === selectedItem.groupId);
-    const selectedDataCenter = this.isDataCenterDependentGroup(selectedGroup)
-      ? this.getSelectedSourceDataCenter()
-      : this.groupDataCenterSelections[selectedItem.groupId];
+    const selectedDataCenter = this.isDataCenterSourceGroup(selectedGroup)
+      ? this.groupDataCenterSelections[selectedItem.groupId]
+      : this.isDataCenterDependentGroup(selectedGroup)
+        ? this.getSelectedSourceDataCenter()
+        : '';
     return allowedOptions.includes(selectedDataCenter) ? selectedDataCenter : null;
   }
 

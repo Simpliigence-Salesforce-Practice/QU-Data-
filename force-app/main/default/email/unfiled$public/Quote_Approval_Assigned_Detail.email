@@ -1,0 +1,9 @@
+<messaging:emailTemplate subject="Approval Request: Quote {!relatedTo.Quote_Number_Text__c} [{!relatedTo.Name}]"
+    recipientType="User"
+    relatedToType="Quote">
+    <messaging:htmlEmailBody >
+        <c:QuoteApprovalAssignedEmail recordId="{!relatedTo.Id}" recipientName="{!recipient.Name}" />
+    </messaging:htmlEmailBody>
+    <messaging:plainTextEmailBody >
+    </messaging:plainTextEmailBody>
+</messaging:emailTemplate>

@@ -3,15 +3,15 @@
     <label>Service Order - Company Name</label>
     <protected>false</protected>
     <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string">Qu Data Centres Limited Partnership</value>
+    </values>
+    <values>
         <field>Document__c</field>
         <value xsi:type="xsd:string">SERVICE_ORDER</value>
     </values>
     <values>
         <field>Key__c</field>
         <value xsi:type="xsd:string">COMPANY_NAME</value>
-    </values>
-    <values>
-        <field>Body__c</field>
-        <value xsi:type="xsd:string">Qu Data Centres Limited Partnership</value>
     </values>
 </CustomMetadata>

@@ -19,6 +19,28 @@
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
+        <name>Check_Automation_Bypass</name>
+        <label>Check Automation Bypass</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Was_Submitted_For_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Run Automation</defaultConnectorLabel>
+        <rules>
+            <name>Bypass_Automation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>f_BypassRecordTriggeredFlow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Bypass Automation</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Was_Submitted_For_Approval</name>
         <label>Was Submitted For Approval?</label>
         <locationX>0</locationX>
@@ -48,6 +70,11 @@
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>f_BypassRecordTriggeredFlow</name>
+        <dataType>Boolean</dataType>
+        <expression>OR($Setup.Automation_Bypass__c.Bypass_All_Automation__c, $Setup.Automation_Bypass__c.Bypass_Record_Triggered_Flows__c)</expression>
+    </formulas>
     <interviewLabel>Qu Submit Quote Approval {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Qu Submit Quote Approval</label>
     <processMetadataValues>
@@ -73,7 +100,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Was_Submitted_For_Approval</targetReference>
+            <targetReference>Check_Automation_Bypass</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -87,5 +114,5 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Obsolete</status>
+    <status>InvalidDraft</status>
 </Flow>

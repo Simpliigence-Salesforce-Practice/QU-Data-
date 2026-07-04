@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Opportunity_Stage_Validation</fullName>
+    <active>true</active>
+    <description>New_Opportunity_Stage_Validation</description>
+    <errorConditionFormula>AND(
+   ISNEW(),
+   NOT(
+      OR(
+         ISPICKVAL(StageName, &quot;Identify&quot;),
+         ISPICKVAL(StageName, &quot;Needs Analysis&quot;)
+      )
+   )
+)</errorConditionFormula>
+    <errorMessage>New Opportunities can only be created with Stage &apos;Identify&apos; or &apos;Needs Analysis&apos;.</errorMessage>
+</ValidationRule>

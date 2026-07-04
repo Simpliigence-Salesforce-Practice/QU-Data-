@@ -1,4 +1,7 @@
 public without sharing class QuoteApprovalHistoryController {
+    @TestVisible
+    private static Boolean suppressWorkItemStatusSync = false;
+
     private static final Set<String> APPROVED_ADDITIONAL_INFO_VALUES = new Set<String>{
         'Approved - Retention',
         'Approved - Future Opportunities',
@@ -205,13 +208,14 @@ public without sharing class QuoteApprovalHistoryController {
         Boolean canReviewAllPendingItems
     ) {
         Set<Id> assignedToIds = collectAssignedToIds(workItems);
-        return buildHistoryRowsForTest(
+        return buildHistoryRows(
             quoteRecord,
             workItems,
             submissions,
             getOpportunityTeamRoles(quoteRecord.OpportunityId, assignedToIds),
             getUserRoles(assignedToIds),
-            canReviewAllPendingItems
+            canReviewAllPendingItems,
+            getCurrentUserDelegatedAssignedToIds(assignedToIds)
         );
     }
 
@@ -246,6 +250,26 @@ public without sharing class QuoteApprovalHistoryController {
         Map<Id, String> userRoleByUserId,
         Boolean canReviewAllPendingItems
     ) {
+        return buildHistoryRows(
+            quoteRecord,
+            workItems,
+            submissions,
+            opportunityTeamRoleByUserId,
+            userRoleByUserId,
+            canReviewAllPendingItems,
+            new Set<Id>()
+        );
+    }
+
+    private static List<ApprovalHistoryRow> buildHistoryRows(
+        Quote quoteRecord,
+        List<ApprovalWorkItem> workItems,
+        List<ApprovalSubmission> submissions,
+        Map<Id, String> opportunityTeamRoleByUserId,
+        Map<Id, String> userRoleByUserId,
+        Boolean canReviewAllPendingItems,
+        Set<Id> delegatedAssignedToIds
+    ) {
         Map<Id, ApprovalSubmission> submissionById = new Map<Id, ApprovalSubmission>();
         for (ApprovalSubmission submission : submissions) {
             if (submission.Id != null) {
@@ -265,7 +289,8 @@ public without sharing class QuoteApprovalHistoryController {
                 workItem,
                 opportunityTeamRoleByUserId,
                 userRoleByUserId,
-                canReviewAllPendingItems
+                canReviewAllPendingItems,
+                delegatedAssignedToIds
             );
 
             if (workItem.ApprovalSubmissionId != null) {
@@ -378,7 +403,7 @@ public without sharing class QuoteApprovalHistoryController {
         Boolean skipStandardReviewAction,
         QuApprovalRoutingAction.Response routing
     ) {
-        if (workItem.AssignedToId != UserInfo.getUserId() && !isCurrentUserSystemAdmin()) {
+        if (!canCurrentUserReviewAssignedWorkItem(workItem.AssignedToId, isCurrentUserSystemAdmin())) {
             throw new AuraHandledException('Only the assigned approver can approve or reject this work item.');
         }
         if (workItem.Status != 'Assigned') {
@@ -439,6 +464,7 @@ public without sharing class QuoteApprovalHistoryController {
 
         String actionErrorMessage;
         try {
+            suppressWorkItemStatusSync = true;
             Invocable.Action approvalAction = Invocable.Action.createStandardAction('reviewApprovalWorkItem');
             approvalAction.setInvocationParameter('approvalWorkItemId', String.valueOf(approvalWorkItemId));
             approvalAction.setInvocationParameter(
@@ -457,6 +483,8 @@ public without sharing class QuoteApprovalHistoryController {
             }
         } catch (Exception error) {
             throw new AuraHandledException('Approval update failed: ' + error.getMessage());
+        } finally {
+            suppressWorkItemStatusSync = false;
         }
 
         if (actionErrorMessage != null) {
@@ -495,6 +523,45 @@ public without sharing class QuoteApprovalHistoryController {
         } else {
             advanceQuoteApproval(relatedRecordId, assignedToId, routing);
         }
+    }
+
+    public static void syncReviewedWorkItems(List<ApprovalWorkItem> newWorkItems, Map<Id, ApprovalWorkItem> oldWorkItemsById) {
+        if (suppressWorkItemStatusSync || newWorkItems == null) {
+            return;
+        }
+
+        for (ApprovalWorkItem workItem : newWorkItems) {
+            if (
+                workItem == null ||
+                workItem.RelatedRecordId == null ||
+                workItem.RelatedRecordId.getSObjectType() != Quote.SObjectType ||
+                String.isBlank(workItem.Status)
+            ) {
+                continue;
+            }
+
+            ApprovalWorkItem oldWorkItem = oldWorkItemsById == null ? null : oldWorkItemsById.get(workItem.Id);
+            if (oldWorkItem != null && oldWorkItem.Status == workItem.Status) {
+                continue;
+            }
+
+            if (workItem.Status == 'Approved' || workItem.Status == 'Rejected') {
+                applyReviewDecision(workItem.RelatedRecordId, workItem.AssignedToId, workItem.Status, null);
+            } else if (workItem.Status == 'Recalled') {
+                clearRecalledQuoteApproval(workItem.RelatedRecordId);
+            }
+        }
+    }
+
+    private static void clearRecalledQuoteApproval(Id quoteId) {
+        update new Quote(
+            Id = quoteId,
+            Status = 'Draft',
+            Approval_Status__c = null,
+            Approval_Assigned_To__c = null,
+            Current_Approval_Sequence__c = null,
+            Current_Approver__c = null
+        );
     }
 
     @TestVisible
@@ -665,6 +732,42 @@ public without sharing class QuoteApprovalHistoryController {
         return currentUser.Profile != null && currentUser.Profile.Name == 'System Administrator';
     }
 
+    @TestVisible
+    private static Boolean canCurrentUserReviewAssignedWorkItem(Id assignedToId, Boolean canReviewAllPendingItems) {
+        if (canReviewAllPendingItems || assignedToId == UserInfo.getUserId()) {
+            return true;
+        }
+        return getCurrentUserDelegatedAssignedToIds(new Set<Id>{ assignedToId }).contains(assignedToId);
+    }
+
+    @TestVisible
+    private static Set<Id> getCurrentUserDelegatedAssignedToIds(Set<Id> assignedToIds) {
+        Set<Id> delegatedAssignedToIds = new Set<Id>();
+        if (assignedToIds == null || assignedToIds.isEmpty()) {
+            return delegatedAssignedToIds;
+        }
+
+        Set<Id> userIds = new Set<Id>();
+        for (Id assignedToId : assignedToIds) {
+            if (assignedToId != null && assignedToId.getSObjectType() == User.SObjectType) {
+                userIds.add(assignedToId);
+            }
+        }
+        if (userIds.isEmpty()) {
+            return delegatedAssignedToIds;
+        }
+
+        for (User assignedUser : [
+            SELECT Id
+            FROM User
+            WHERE Id IN :userIds
+            AND DelegatedApproverId = :UserInfo.getUserId()
+        ]) {
+            delegatedAssignedToIds.add(assignedUser.Id);
+        }
+        return delegatedAssignedToIds;
+    }
+
     private static Id resolveQuoteId(Id recordId) {
         Schema.SObjectType recordType = recordId.getSObjectType();
         if (recordType == Quote.SObjectType) {
@@ -722,6 +825,28 @@ public without sharing class QuoteApprovalHistoryController {
         Map<Id, String> userRoleByUserId,
         Boolean canReviewAllPendingItems
     ) {
+        return buildWorkItemRow(
+            quoteRecord,
+            workItem,
+            submission,
+            stageSourceWorkItem,
+            opportunityTeamRoleByUserId,
+            userRoleByUserId,
+            canReviewAllPendingItems,
+            new Set<Id>()
+        );
+    }
+
+    private static ApprovalHistoryRow buildWorkItemRow(
+        Quote quoteRecord,
+        ApprovalWorkItem workItem,
+        ApprovalSubmission submission,
+        ApprovalWorkItem stageSourceWorkItem,
+        Map<Id, String> opportunityTeamRoleByUserId,
+        Map<Id, String> userRoleByUserId,
+        Boolean canReviewAllPendingItems,
+        Set<Id> delegatedAssignedToIds
+    ) {
         ApprovalHistoryRow row = new ApprovalHistoryRow();
         applyRelatedRecord(row, quoteRecord);
         row.approvalSubmissionId = workItem.ApprovalSubmissionId;
@@ -754,7 +879,11 @@ public without sharing class QuoteApprovalHistoryController {
         row.assignedToName = workItem.AssignedTo == null ? null : workItem.AssignedTo.Name;
         row.assignedToUsername = workItem.AssignedTo == null ? null : workItem.AssignedTo.Username;
         row.canReview = workItem.Status == 'Assigned'
-            && (workItem.AssignedToId == UserInfo.getUserId() || canReviewAllPendingItems);
+            && (
+                workItem.AssignedToId == UserInfo.getUserId() ||
+                canReviewAllPendingItems ||
+                delegatedAssignedToIds.contains(workItem.AssignedToId)
+            );
         return row;
     }
 

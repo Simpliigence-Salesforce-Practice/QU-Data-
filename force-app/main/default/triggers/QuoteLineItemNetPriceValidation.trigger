@@ -1,7 +1,4 @@
 trigger QuoteLineItemNetPriceValidation on QuoteLineItem (before insert, before update) {
-    if (TriggerBypass.isDisabled('Disable_QuoteLineItemNetPriceValidation__c')) {
-        return;
-    }
     Set<Id> pricebookEntryIds = new Set<Id>();
     Set<Id> lineItemIds = new Set<Id>();
     for (QuoteLineItem line : Trigger.new) {

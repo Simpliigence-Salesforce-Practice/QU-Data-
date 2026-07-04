@@ -59,6 +59,7 @@ public with sharing class QuSimpleApprovalSubmitAction {
         if (!String.isBlank(existingSubmissionName)) {
             update new Quote(
                 Id = quoteId,
+                Status = 'In Review',
                 Approval_Status__c = STATUS_PENDING,
                 Approval_Reasons__c = 'Existing in-progress approval submission: ' + existingSubmissionName
             );
@@ -106,6 +107,7 @@ public with sharing class QuSimpleApprovalSubmitAction {
 
         update new Quote(
             Id = quoteId,
+            Status = 'In Review',
             Approval_Assigned_To__c = firstStep.approverId,
             Approval_Status__c = STATUS_PENDING,
             Current_Approval_Sequence__c = firstStep.sequence,
