@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Service Order - Terms 1</label>
+    <protected>false</protected>
+    <values>
+        <field>Document__c</field>
+        <value xsi:type="xsd:string">SERVICE_ORDER</value>
+    </values>
+    <values>
+        <field>Key__c</field>
+        <value xsi:type="xsd:string">TERMS_1</value>
+    </values>
+    <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string"><![CDATA[<strong>THIS SERVICE ORDER</strong> (also referred to as this &#8220;<strong>Order</strong>&#8221;), by reference, is incorporated into either (a) Qu Data Centres Limited Partnership&#8217;s Master Services Agreement available at <a href="https://qudatacentres.com/">https://qudatacentres.com/</a> (&#8220;<strong>Website</strong>&#8221;) or, if applicable, (b) the written master services agreement document that was fully executed by the Parties&#8217; authorized representatives (in each case, the &#8220;<strong>MSA</strong>&#8221;); and therefore, this Service Order forms part of the Agreement (as this term is defined in the MSA). This Service Order serves to memorialize in writing the Customer&#8217;s agreement to purchase and/or renewal the Services set forth herein in accordance with the terms of the Agreement. To the extent that the Agreement does not include the Product Terms applicable to the Services as part thereof, then the applicable Product Terms at the Website shall be incorporated into this Service Order by reference and terms of such Product Terms shall also apply to the Services.]]></value>
+    </values>
+</CustomMetadata>

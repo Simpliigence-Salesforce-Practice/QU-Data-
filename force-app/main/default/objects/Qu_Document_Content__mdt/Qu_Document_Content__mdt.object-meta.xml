@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Editable document text (clauses and constants) for Qu generated documents, keyed by Document + Key.</description>
+    <label>Qu Document Content</label>
+    <pluralLabel>Qu Document Content</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Role_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Role__c, &quot;&quot;)</errorConditionFormula>
+    <errorMessage>Role should not be Blank</errorMessage>
+</ValidationRule>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approver_Source__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Approver Source</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Quote Owner Manager</fullName>
+                <default>false</default>
+                <label>Quote Owner Manager</label>
+            </value>
+            <value>
+                <fullName>Opportunity Team Role</fullName>
+                <default>false</default>
+                <label>Opportunity Team Role</label>
+            </value>
+            <value>
+                <fullName>User Role</fullName>
+                <default>false</default>
+                <label>User Role</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

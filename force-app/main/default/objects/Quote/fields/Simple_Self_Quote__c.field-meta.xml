@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Simple_Self_Quote__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Marks custom product/service simple self-quote scenarios for approval matrix evaluation.</description>
+    <label>Simple Self Quote</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

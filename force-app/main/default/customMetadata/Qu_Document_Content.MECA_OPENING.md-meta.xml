@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>MECA - Opening</label>
+    <protected>false</protected>
+    <values>
+        <field>Document__c</field>
+        <value xsi:type="xsd:string">MECA_AMENDMENT</value>
+    </values>
+    <values>
+        <field>Key__c</field>
+        <value xsi:type="xsd:string">OPENING</value>
+    </values>
+    <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string"><![CDATA[<strong>THIS AMENDMENT</strong> between <strong>{AccountName}</strong> (&#8220;<strong>Customer</strong>&#8221;) and <strong>{CompanyName}</strong> (the &#8220;<strong>Company</strong>&#8221;) forms part of the Master Enterprise Customer Agreement dated on or about <strong>{AgreementDate}</strong> entered into between the Customer and Rogers Communications Canada Inc. (&#8220;<strong>Rogers</strong>&#8221;) (as may have been previously amended); and was assigned to the Company by Rogers (the &#8220;<strong>Agreement</strong>&#8221;), pursuant to which, the Customer receives certain data centre services from Rogers. In this Amendment, the Customer and the Company may be collectively referred to as the &#8220;<strong>Parties</strong>&#8221; and individually as a &#8220;<strong>Party</strong>.&#8221;]]></value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UPC_L3__c</fullName>
+    <label>UPC L3</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>UPC_L2__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cloud Assessments</fullName>
+                <default>false</default>
+                <label>Cloud Assessments</label>
+            </value>
+            <value>
+                <fullName>Colocation (Utility Model)</fullName>
+                <default>false</default>
+                <label>Colocation (Utility Model)</label>
+            </value>
+            <value>
+                <fullName>Colocation- Utility Model</fullName>
+                <default>false</default>
+                <label>Colocation- Utility Model</label>
+            </value>
+            <value>
+                <fullName>Dedicated Backup</fullName>
+                <default>false</default>
+                <label>Dedicated Backup</label>
+            </value>
+            <value>
+                <fullName>Managed Backup</fullName>
+                <default>false</default>
+                <label>Managed Backup</label>
+            </value>
+            <value>
+                <fullName>Managed Services and Professional Services</fullName>
+                <default>false</default>
+                <label>Managed Services and Professional Services</label>
+            </value>
+            <value>
+                <fullName>Monitoring, Reporting, &amp; Patch Mgmt</fullName>
+                <default>false</default>
+                <label>Monitoring, Reporting, &amp; Patch Mgmt</label>
+            </value>
+            <value>
+                <fullName>OfficeLink</fullName>
+                <default>false</default>
+                <label>OfficeLink</label>
+            </value>
+            <value>
+                <fullName>Partner Services</fullName>
+                <default>false</default>
+                <label>Partner Services</label>
+            </value>
+            <value>
+                <fullName>Public Cloud Server CS2</fullName>
+                <default>false</default>
+                <label>Public Cloud Server CS2</label>
+            </value>
+            <value>
+                <fullName>VPC</fullName>
+                <default>false</default>
+                <label>VPC</label>
+            </value>
+            <value>
+                <fullName>VPC CAL 3</fullName>
+                <default>false</default>
+                <label>VPC CAL 3</label>
+            </value>
+            <value>
+                <fullName>VPC HFX</fullName>
+                <default>false</default>
+                <label>VPC HFX</label>
+            </value>
+            <value>
+                <fullName>VPC Ott 1</fullName>
+                <default>false</default>
+                <label>VPC Ott 1</label>
+            </value>
+            <value>
+                <fullName>VPC Ott3</fullName>
+                <default>false</default>
+                <label>VPC Ott3</label>
+            </value>
+            <value>
+                <fullName>VPC TOR 3</fullName>
+                <default>false</default>
+                <label>VPC TOR 3</label>
+            </value>
+            <value>
+                <fullName>Cloud Connect</fullName>
+                <default>false</default>
+                <label>Cloud Connect</label>
+            </value>
+            <value>
+                <fullName>DRAAS</fullName>
+                <default>false</default>
+                <label>DRAAS</label>
+            </value>
+            <value>
+                <fullName>Object Store</fullName>
+                <default>false</default>
+                <label>Object Store</label>
+            </value>
+            <value>
+                <fullName>Provate Cloud Server</fullName>
+                <default>false</default>
+                <label>Provate Cloud Server</label>
+            </value>
+            <value>
+                <fullName>Public Cloud Server IAI</fullName>
+                <default>false</default>
+                <label>Public Cloud Server IAI</label>
+            </value>
+            <value>
+                <fullName>Cloud Firewall</fullName>
+                <default>false</default>
+                <label>Cloud Firewall</label>
+            </value>
+            <value>
+                <fullName>Fully Managed</fullName>
+                <default>false</default>
+                <label>Fully Managed</label>
+            </value>
+            <value>
+                <fullName>Monitoring &amp; Reporting</fullName>
+                <default>false</default>
+                <label>Monitoring &amp; Reporting</label>
+            </value>
+            <value>
+                <fullName>Cloud Threat Risk Assessments</fullName>
+                <default>false</default>
+                <label>Cloud Threat Risk Assessments</label>
+            </value>
+            <value>
+                <fullName>Disaster Recovery Assessments</fullName>
+                <default>false</default>
+                <label>Disaster Recovery Assessments</label>
+            </value>
+            <value>
+                <fullName>Software</fullName>
+                <default>false</default>
+                <label>Software</label>
+            </value>
+            <value>
+                <fullName>Hardware</fullName>
+                <default>false</default>
+                <label>Hardware</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Backup &amp; Disaster Recovery (Admin3)</controllingFieldValue>
+            <valueName>Dedicated Backup</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Backup &amp; Disaster Recovery (Admin3)</controllingFieldValue>
+            <valueName>Managed Backup</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Backup &amp; Disaster Recovery (Admin3)</controllingFieldValue>
+            <valueName>Partner Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colocation</controllingFieldValue>
+            <valueName>Colocation (Utility Model)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Managed Firewall</controllingFieldValue>
+            <valueName>OfficeLink</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Managed Firewall</controllingFieldValue>
+            <valueName>Cloud Firewall</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Managed Server Administration</controllingFieldValue>
+            <valueName>Monitoring, Reporting, &amp; Patch Mgmt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Managed Server Administration</controllingFieldValue>
+            <valueName>Fully Managed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Managed Server Administration</controllingFieldValue>
+            <valueName>Monitoring &amp; Reporting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>Cloud Assessments</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>Cloud Threat Risk Assessments</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>Disaster Recovery Assessments</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Public Cloud</controllingFieldValue>
+            <valueName>Public Cloud Server CS2</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Public Cloud</controllingFieldValue>
+            <valueName>Public Cloud Server IAI</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Virtual Private Cloud VPC</controllingFieldValue>
+            <valueName>VPC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Virtual Private Cloud VPC</controllingFieldValue>
+            <valueName>VPC CAL 3</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Virtual Private Cloud VPC</controllingFieldValue>
+            <valueName>VPC TOR 3</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Protection</controllingFieldValue>
+            <valueName>Cloud Connect</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Protection</controllingFieldValue>
+            <valueName>DRAAS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Protection</controllingFieldValue>
+            <valueName>Object Store</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Private Cloud</controllingFieldValue>
+            <valueName>Provate Cloud Server</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Software &amp; Hardware VAR</controllingFieldValue>
+            <valueName>Software</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Software &amp; Hardware VAR</controllingFieldValue>
+            <valueName>Hardware</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

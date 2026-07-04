@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UPC_L2__c</fullName>
+    <label>UPC L2</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>UPC_L1__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Backup &amp; Disaster Recovery (Admin3)</fullName>
+                <default>false</default>
+                <label>Backup &amp; Disaster Recovery</label>
+            </value>
+            <value>
+                <fullName>Colocation</fullName>
+                <default>false</default>
+                <label>Colocation</label>
+            </value>
+            <value>
+                <fullName>Managed Firewall</fullName>
+                <default>false</default>
+                <label>Managed Firewall</label>
+            </value>
+            <value>
+                <fullName>Managed Server Administration</fullName>
+                <default>false</default>
+                <label>Managed Server Administration</label>
+            </value>
+            <value>
+                <fullName>Professional Services</fullName>
+                <default>false</default>
+                <label>Professional Services</label>
+            </value>
+            <value>
+                <fullName>Public Cloud</fullName>
+                <default>false</default>
+                <label>Public Cloud</label>
+            </value>
+            <value>
+                <fullName>Virtual Private Cloud VPC</fullName>
+                <default>false</default>
+                <label>Virtual Private Cloud VPC</label>
+            </value>
+            <value>
+                <fullName>Data Protection</fullName>
+                <default>false</default>
+                <label>Data Protection</label>
+            </value>
+            <value>
+                <fullName>Private Cloud</fullName>
+                <default>false</default>
+                <label>Private Cloud</label>
+            </value>
+            <value>
+                <fullName>Software &amp; Hardware VAR</fullName>
+                <default>false</default>
+                <label>Software &amp; Hardware VAR</label>
+            </value>
+            <value>
+                <fullName>Dedicated Servers</fullName>
+                <default>false</default>
+                <label>Dedicated Servers</label>
+            </value>
+            <value>
+                <fullName>Web Presence</fullName>
+                <default>false</default>
+                <label>Web Presence</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+            <valueName>Colocation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+            <valueName>Public Cloud</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+            <valueName>Virtual Private Cloud VPC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+            <valueName>Data Protection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colocation and Cloud Infrastructure</controllingFieldValue>
+            <valueName>Private Cloud</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+            <valueName>Backup &amp; Disaster Recovery (Admin3)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+            <valueName>Managed Firewall</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+            <valueName>Managed Server Administration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+            <valueName>Professional Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Centre Managed &amp; Professional Services</controllingFieldValue>
+            <valueName>Software &amp; Hardware VAR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hosting</controllingFieldValue>
+            <valueName>Dedicated Servers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hosting</controllingFieldValue>
+            <valueName>Web Presence</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

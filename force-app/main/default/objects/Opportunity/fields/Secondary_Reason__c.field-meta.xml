@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Secondary_Reason__c</fullName>
+    <label>Secondary Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Primary_Close_Lost_Reason__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Lost to Lower Price (Competitor)</fullName>
+                <default>false</default>
+                <label>Lost to Lower Price (Competitor)</label>
+            </value>
+            <value>
+                <fullName>Pricing / Budget Constraints</fullName>
+                <default>false</default>
+                <label>Pricing / Budget Constraints</label>
+            </value>
+            <value>
+                <fullName>Unfavorable Commercial Terms</fullName>
+                <default>false</default>
+                <label>Unfavorable Commercial Terms</label>
+            </value>
+            <value>
+                <fullName>ROI / Business Case Not Justified</fullName>
+                <default>false</default>
+                <label>ROI / Business Case Not Justified</label>
+            </value>
+            <value>
+                <fullName>Selected Competitor – Colocation Provider</fullName>
+                <default>false</default>
+                <label>Selected Competitor – Colocation Provider</label>
+            </value>
+            <value>
+                <fullName>Selected Hyperscaler (AWS, Azure, GCP)</fullName>
+                <default>false</default>
+                <label>Selected Hyperscaler (AWS, Azure, GCP)</label>
+            </value>
+            <value>
+                <fullName>Stayed with Incumbent</fullName>
+                <default>false</default>
+                <label>Stayed with Incumbent</label>
+            </value>
+            <value>
+                <fullName>Competitive Feature Gap</fullName>
+                <default>false</default>
+                <label>Competitive Feature Gap</label>
+            </value>
+            <value>
+                <fullName>Insufficient Power / Capacity</fullName>
+                <default>false</default>
+                <label>Insufficient Power / Capacity</label>
+            </value>
+            <value>
+                <fullName>Location Not Suitable</fullName>
+                <default>false</default>
+                <label>Location Not Suitable</label>
+            </value>
+            <value>
+                <fullName>Technical Requirements Not Met</fullName>
+                <default>false</default>
+                <label>Technical Requirements Not Met</label>
+            </value>
+            <value>
+                <fullName>SLA Requirements Not Met</fullName>
+                <default>false</default>
+                <label>SLA Requirements Not Met</label>
+            </value>
+            <value>
+                <fullName>Project Delayed</fullName>
+                <default>false</default>
+                <label>Project Delayed</label>
+            </value>
+            <value>
+                <fullName>No Decision</fullName>
+                <default>false</default>
+                <label>No Decision</label>
+            </value>
+            <value>
+                <fullName>Project Cancelled</fullName>
+                <default>false</default>
+                <label>Project Cancelled</label>
+            </value>
+            <value>
+                <fullName>Decision Deferred</fullName>
+                <default>false</default>
+                <label>Decision Deferred</label>
+            </value>
+            <value>
+                <fullName>Lack of Engagement</fullName>
+                <default>false</default>
+                <label>Lack of Engagement</label>
+            </value>
+            <value>
+                <fullName>Unable to Reach Decision Maker</fullName>
+                <default>false</default>
+                <label>Unable to Reach Decision Maker</label>
+            </value>
+            <value>
+                <fullName>Lost Executive Alignment</fullName>
+                <default>false</default>
+                <label>Lost Executive Alignment</label>
+            </value>
+            <value>
+                <fullName>Contract Terms Not Agreed</fullName>
+                <default>false</default>
+                <label>Contract Terms Not Agreed</label>
+            </value>
+            <value>
+                <fullName>Legal / Compliance Issues</fullName>
+                <default>false</default>
+                <label>Legal / Compliance Issues</label>
+            </value>
+            <value>
+                <fullName>Late Engagement</fullName>
+                <default>false</default>
+                <label>Late Engagement</label>
+            </value>
+            <value>
+                <fullName>Sales Process Breakdown</fullName>
+                <default>false</default>
+                <label>Sales Process Breakdown</label>
+            </value>
+            <value>
+                <fullName>Proposal Delayed / Not Delivered</fullName>
+                <default>false</default>
+                <label>Proposal Delayed / Not Delivered</label>
+            </value>
+            <value>
+                <fullName>Customer Building Own Data Centre</fullName>
+                <default>false</default>
+                <label>Customer Building Own Data Centre</label>
+            </value>
+            <value>
+                <fullName>Workload Moved On-Prem</fullName>
+                <default>false</default>
+                <label>Workload Moved On-Prem</label>
+            </value>
+            <value>
+                <fullName>Other (Add Notes)</fullName>
+                <default>false</default>
+                <label>Other (Add Notes)</label>
+            </value>
+            <value>
+                <fullName>Created on wrong account</fullName>
+                <default>false</default>
+                <label>Created on wrong account</label>
+            </value>
+            <value>
+                <fullName>Customer made duplicate request</fullName>
+                <default>false</default>
+                <label>Customer made duplicate request</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+            <valueName>Lost to Lower Price (Competitor)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+            <valueName>Pricing / Budget Constraints</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+            <valueName>Unfavorable Commercial Terms</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pricing / Commercial</controllingFieldValue>
+            <valueName>ROI / Business Case Not Justified</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Competition</controllingFieldValue>
+            <valueName>Selected Competitor – Colocation Provider</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Competition</controllingFieldValue>
+            <valueName>Selected Hyperscaler (AWS, Azure, GCP)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Competition</controllingFieldValue>
+            <valueName>Stayed with Incumbent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Competition</controllingFieldValue>
+            <valueName>Competitive Feature Gap</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+            <valueName>Insufficient Power / Capacity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+            <valueName>Location Not Suitable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+            <valueName>Technical Requirements Not Met</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Technical / Capacity</controllingFieldValue>
+            <valueName>SLA Requirements Not Met</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Timing / Decision</controllingFieldValue>
+            <valueName>Project Delayed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Timing / Decision</controllingFieldValue>
+            <valueName>No Decision</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Timing / Decision</controllingFieldValue>
+            <valueName>Project Cancelled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Timing / Decision</controllingFieldValue>
+            <valueName>Decision Deferred</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Relationship</controllingFieldValue>
+            <valueName>Lack of Engagement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Relationship</controllingFieldValue>
+            <valueName>Unable to Reach Decision Maker</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Relationship</controllingFieldValue>
+            <valueName>Lost Executive Alignment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legal / Contract</controllingFieldValue>
+            <valueName>Contract Terms Not Agreed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legal / Contract</controllingFieldValue>
+            <valueName>Legal / Compliance Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Internal / Process</controllingFieldValue>
+            <valueName>Late Engagement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Internal / Process</controllingFieldValue>
+            <valueName>Sales Process Breakdown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Internal / Process</controllingFieldValue>
+            <valueName>Proposal Delayed / Not Delivered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Strategic</controllingFieldValue>
+            <valueName>Customer Building Own Data Centre</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Strategic</controllingFieldValue>
+            <valueName>Workload Moved On-Prem</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Strategic</controllingFieldValue>
+            <valueName>Other (Add Notes)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Duplicate Opportunities</controllingFieldValue>
+            <valueName>Created on wrong account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Duplicate Opportunities</controllingFieldValue>
+            <valueName>Customer made duplicate request</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

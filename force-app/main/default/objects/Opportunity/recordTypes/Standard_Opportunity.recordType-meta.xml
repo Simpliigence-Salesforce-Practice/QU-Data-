@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Standard_Opportunity</fullName>
+    <active>true</active>
+    <businessProcess>QData Standard Sales Process</businessProcess>
+    <compactLayoutAssignment>New_Awesome_Companct_Layout</compactLayoutAssignment>
+    <label>Standard Opportunity</label>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer %28Upsell%2FCross-Sell%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Google AdWords</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inbound Queue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Online Forms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Prospecting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Target Account List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webinar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Loss_Reason__c</picklist>
+        <values>
+            <fullName>Lost to Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Budget %2F Lost Funding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Decision %2F Non-Responsive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary_Close_Lost_Reason__c</picklist>
+        <values>
+            <fullName>Competition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate Opportunities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal %2F Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal %2F Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing %2F Commercial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relationship</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strategic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technical %2F Capacity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Timing %2F Decision</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Region__c</picklist>
+        <values>
+            <fullName>Central</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eastern</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>National</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Secondary_Reason__c</picklist>
+        <values>
+            <fullName>Competitive Feature Gap</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Terms Not Agreed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Created on wrong account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Building Own Data Centre</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer made duplicate request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Decision Deferred</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insufficient Power %2F Capacity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lack of Engagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Late Engagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal %2F Compliance Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Location Not Suitable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lost Executive Alignment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lost to Lower Price %28Competitor%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Decision</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other %28Add Notes%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing %2F Budget Constraints</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Delayed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proposal Delayed %2F Not Delivered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ROI %2F Business Case Not Justified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SLA Requirements Not Met</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Process Breakdown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Selected Competitor %E2%80%93 Colocation Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Selected Hyperscaler %28AWS%2C Azure%2C GCP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Stayed with Incumbent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technical Requirements Not Met</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to Reach Decision Maker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unfavorable Commercial Terms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Workload Moved On-Prem</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Existing Customer -  Flat Renewal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Additional Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Downgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Move</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Renewal Downgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Renewal Upsell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Logo %28New Business%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

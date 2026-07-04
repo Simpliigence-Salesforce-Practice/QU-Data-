@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disable_QuoteLineItemApprovalLock__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When true, the QuoteLineItemApprovalLock trigger is bypassed.</description>
+    <externalId>false</externalId>
+    <label>Disable QuoteLineItemApprovalLock</label>
+    <type>Checkbox</type>
+</CustomField>

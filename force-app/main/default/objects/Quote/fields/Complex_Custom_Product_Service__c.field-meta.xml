@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Complex_Custom_Product_Service__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Marks complex custom product/service scenarios for approval matrix evaluation.</description>
+    <label>Complex Custom Product/Service</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

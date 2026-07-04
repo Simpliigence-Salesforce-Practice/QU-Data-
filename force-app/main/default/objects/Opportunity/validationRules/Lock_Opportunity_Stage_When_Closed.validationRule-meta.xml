@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Opportunity_Stage_When_Closed</fullName>
+    <active>true</active>
+    <description>Prevents non-admin users from changing the Stage once an Opportunity is Closed Won or Closed Lost.</description>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(PRIORVALUE(StageName), &quot;Closed Won&quot;),
+        ISPICKVAL(PRIORVALUE(StageName), &quot;Closed Lost&quot;)
+    ),
+    ISCHANGED(StageName),
+    $Profile.Name &lt;&gt; &quot;System Administrator&quot;
+)</errorConditionFormula>
+    <errorMessage>This opportunity is closed. The stage cannot be modified except by a System Administrator.</errorMessage>
+</ValidationRule>

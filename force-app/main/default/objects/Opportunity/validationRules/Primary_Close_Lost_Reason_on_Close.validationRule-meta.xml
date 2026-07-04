@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Close_Lost_Reason_on_Close</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(StageName, &quot;Closed Lost&quot;),
+        ISCHANGED(StageName)
+    ),
+    ISPICKVAL(StageName, &quot;Closed Lost&quot;),
+    ISBLANK(TEXT(Primary_Close_Lost_Reason__c))
+)</errorConditionFormula>
+    <errorDisplayField>Primary_Close_Lost_Reason__c</errorDisplayField>
+    <errorMessage>Please select a Primary Close Lost Reason before saving this Opportunity as Closed Lost.</errorMessage>
+</ValidationRule>

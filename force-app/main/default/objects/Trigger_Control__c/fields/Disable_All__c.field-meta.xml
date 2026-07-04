@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disable_All__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Master switch. When true, every guarded trigger is bypassed.</description>
+    <externalId>false</externalId>
+    <label>Disable All</label>
+    <type>Checkbox</type>
+</CustomField>

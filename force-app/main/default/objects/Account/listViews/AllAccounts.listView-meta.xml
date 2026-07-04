@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllAccounts</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>DUNS_DNB__c</columns>
+    <columns>MRR__c</columns>
+    <columns>MAL_Id__c</columns>
+    <columns>Cloned_QU_Account_Id__c</columns>
+    <columns>ACCOUNT.INDUSTRY</columns>
+    <columns>Region__c</columns>
+    <columns>Subindustry__c</columns>
+    <columns>ACCOUNT.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Accounts</label>
+</ListView>

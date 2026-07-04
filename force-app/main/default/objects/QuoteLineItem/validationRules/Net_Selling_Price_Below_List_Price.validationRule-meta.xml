@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Net_Selling_Price_Below_List_Price</fullName>
+    <active>true</active>
+    <description>Prevents a quote line item from being sold below list price after discount is applied.</description>
+    <errorConditionFormula>AND(
+    NOT(PricebookEntry.Product2.Is_Coupon_Product__c),
+    PricebookEntry.UnitPrice &gt; 0,
+    UnitPrice
+        * BLANKVALUE(Contract_Period__c, 1)
+        * BLANKVALUE(Quantity, 1)
+        * (1 - BLANKVALUE(Discount, 0))
+        &lt; PricebookEntry.UnitPrice * BLANKVALUE(Quantity, 1)
+)</errorConditionFormula>
+    <errorDisplayField>Discount</errorDisplayField>
+    <errorMessage>Selling price after discount cannot be less than List Price.</errorMessage>
+</ValidationRule>
